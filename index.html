@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viaje California & Nevada 2026 🌴</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #13131a;
+    --border: #ffffff0d;
+    --accent: #c8a96e;
+    --accent2: #e8c98e;
+    --text: #efefef;
+    --muted: #777;
+    --green: #4ade80;
+    --blue: #60a5fa;
+    --purple: #a78bfa;
+    --red: #f87171;
+    --orange: #fb923c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 0%, #1a1208 0%, #0a0a0f 60%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px 80px;
+    position: relative;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 120px;
+    background: linear-gradient(to bottom, transparent, var(--bg));
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #c8a96e12;
+    border: 1px solid #c8a96e35;
+    color: var(--accent);
+    padding: 7px 20px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 9vw, 110px);
+    font-weight: 900;
+    line-height: 0.95;
+    margin-bottom: 20px;
+    background: linear-gradient(160deg, #ffffff 0%, #c8a96e 45%, #ffe8b0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: clamp(13px, 2vw, 17px);
+    color: var(--muted);
+    font-weight: 400;
+    margin-bottom: 52px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .hero-chips {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 64px;
+  }
+
+  .chip {
+    background: #ffffff08;
+    border: 1px solid #ffffff12;
+    padding: 9px 18px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #ccc;
+  }
+
+  .countdown {
+    display: flex;
+    gap: 0;
+    background: #ffffff06;
+    border: 1px solid #ffffff10;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .cd-item {
+    padding: 28px 36px;
+    text-align: center;
+    border-right: 1px solid #ffffff10;
+  }
+  .cd-item:last-child { border-right: none; }
+
+  .cd-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    display: block;
+  }
+
+  .cd-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 6px;
+    display: block;
+  }
+
+  /* ─── SECTION WRAPPER ─── */
+  .section {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .s-label {
+    font-size: 10px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .s-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 700;
+    margin-bottom: 48px;
+    color: #fff;
+  }
+
+  /* ─── ROUTE ─── */
+  .route-track {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .r-stop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 80px;
+  }
+
+  .r-dot {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    border: 1px solid #ffffff15;
+    background: #ffffff08;
+  }
+
+  .r-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: #aaa;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .r-dates {
+    font-size: 10px;
+    color: #555;
+    text-align: center;
+  }
+
+  .r-arrow {
+    color: #c8a96e60;
+    font-size: 18px;
+    padding-top: 14px;
+    flex-shrink: 0;
+  }
+
+  /* ─── DAY CARDS ─── */
+  .day-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+
+  .day-card:hover {
+    border-color: #c8a96e25;
+    transform: translateY(-1px);
+  }
+
+  .day-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 230px;
+  }
+
+  .day-meta {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .day-num {
+    font-size: 10px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .day-date {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .tag {
+    padding: 4px 11px;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .t-city   { background:#c8a96e18; color:var(--accent);  border:1px solid #c8a96e30; }
+  .t-drive  { background:#60a5fa18; color:var(--blue);    border:1px solid #60a5fa30; }
+  .t-star   { background:#4ade8018; color:var(--green);   border:1px solid #4ade8030; }
+  .t-opt    { background:#a78bfa18; color:var(--purple);  border:1px solid #a78bfa30; }
+  .t-ski    { background:#f8717118; color:var(--red);     border:1px solid #f8717130; }
+  .t-wild   { background:#fb923c18; color:var(--orange);  border:1px solid #fb923c30; }
+
+  .day-img {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .day-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s;
+  }
+
+  .day-card:hover .day-img img { transform: scale(1.04); }
+
+  .day-img::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--card) 0%, transparent 35%);
+    z-index: 1;
+  }
+
+  .day-body {
+    padding: 0 32px 32px;
+    border-top: 1px solid var(--border);
+  }
+
+  .acts { list-style: none; display: flex; flex-direction: column; gap: 0; }
+
+  .act {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px solid #ffffff07;
+  }
+
+  .act:last-child { border-bottom: none; }
+
+  .act-time {
+    font-size: 10px;
+    color: var(--accent);
+    font-weight: 700;
+    min-width: 56px;
+    padding-top: 3px;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+
+  .act-body { flex: 1; }
+
+  .act-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .act-name a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid #c8a96e35;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .act-name a:hover { color: var(--accent); border-color: var(--accent); }
+
+  .act-desc {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+
+  .act-desc a { color: var(--accent); text-decoration: none; }
+
+  .opt-badge {
+    display: inline-block;
+    background: #a78bfa18;
+    color: var(--purple);
+    border: 1px solid #a78bfa35;
+    padding: 2px 8px;
+    border-radius: 100px;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ─── NYE BOX ─── */
+  .nye-card {
+    background: linear-gradient(135deg, #120820 0%, #0a1a0a 50%, #1a1505 100%);
+    border: 1px solid #c8a96e45;
+    border-radius: 20px;
+    padding: 48px 40px;
+    margin-bottom: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .nye-card::before {
+    content: '';
+    position: absolute;
+    top: -150px; left: 50%;
+    transform: translateX(-50%);
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, #c8a96e0e 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .nye-icon { font-size: 52px; margin-bottom: 16px; display: block; }
+
+  .nye-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 900;
+    background: linear-gradient(135deg, #fff 0%, #c8a96e 50%, #ffe8b0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+
+  .nye-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 40px;
+  }
+
+  .nye-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+    text-align: left;
+  }
+
+  .nye-item {
+    background: #ffffff07;
+    border: 1px solid #ffffff0f;
+    border-radius: 14px;
+    padding: 18px;
+  }
+
+  .nye-item-icon { font-size: 26px; margin-bottom: 10px; }
+  .nye-item-name { font-size: 13px; font-weight: 700; color: #ddd; }
+  .nye-item-desc { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+  .nye-item-desc a { color: var(--accent); text-decoration: none; }
+
+  /* ─── MAP ─── */
+  .map-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .map-head {
+    padding: 22px 28px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .map-head-title { font-size: 14px; font-weight: 700; }
+
+  .map-legend {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-left: auto;
+  }
+
+  .leg-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .leg-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .map-iframe {
+    width: 100%;
+    height: 440px;
+    border: none;
+    display: block;
+  }
+
+  .map-stops {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border-top: 1px solid var(--border);
+  }
+
+  .map-stop {
+    padding: 18px 12px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+  }
+
+  .map-stop:last-child { border-right: none; }
+  .map-stop-icon { font-size: 18px; margin-bottom: 4px; }
+  .map-stop-name { font-size: 12px; font-weight: 700; color: #ccc; }
+  .map-stop-dates { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+  /* ─── PACKING ─── */
+  .pack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .pack-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+  }
+
+  .pack-title {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pack-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid #ffffff07;
+    cursor: pointer;
+  }
+
+  .pack-item:last-child { border-bottom: none; }
+
+  .pack-item input[type="checkbox"] {
+    width: 15px; height: 15px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .pack-item label {
+    font-size: 13px;
+    cursor: pointer;
+    color: #ccc;
+    transition: color 0.2s;
+  }
+
+  .pack-item input:checked + label {
+    color: #444;
+    text-decoration: line-through;
+  }
+
+  /* ─── TIPS ─── */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .tip-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    transition: border-color 0.3s;
+  }
+
+  .tip-card:hover { border-color: #c8a96e25; }
+
+  .tip-icon { font-size: 28px; margin-bottom: 12px; }
+  .tip-title { font-size: 14px; font-weight: 700; margin-bottom: 8px; color: #ddd; }
+  .tip-text { font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 64px 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-icon { font-size: 36px; margin-bottom: 16px; }
+  .footer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .footer-sub { font-size: 13px; color: var(--muted); }
+  .footer-sub span { color: var(--accent); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 640px) {
+    .day-top { grid-template-columns: 1fr; }
+    .day-img { height: 200px; }
+    .day-img::before { background: linear-gradient(to bottom, var(--card) 0%, transparent 40%); }
+    .countdown { flex-wrap: wrap; }
+    .cd-item { padding: 20px 24px; }
+    .cd-num { font-size: 36px; }
+    .map-stops { grid-template-columns: repeat(3, 1fr); }
+    .nye-card { padding: 32px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-badge">✈️ Diciembre 2026 — Enero 2027</div>
+  <h1>California<br>& Nevada</h1>
+  <p class="hero-sub">San Diego · Las Vegas · Grand Canyon · Los Ángeles · Big Bear</p>
+  <div class="hero-chips">
+    <div class="chip">📅 26 Dic 2026 — 6 Ene 2027</div>
+    <div class="chip">👥 5 personas</div>
+    <div class="chip">🌡️ 5°C – 22°C</div>
+    <div class="chip">🚗 ~1,200 km en ruta</div>
+    <div class="chip">⛷️ Esquí en Big Bear</div>
+  </div>
+  <div class="countdown">
+    <div class="cd-item"><span class="cd-num" id="cd-d">—</span><span class="cd-label">Días</span></div>
+    <div class="cd-item"><span class="cd-num" id="cd-h">—</span><span class="cd-label">Horas</span></div>
+    <div class="cd-item"><span class="cd-num" id="cd-m">—</span><span class="cd-label">Minutos</span></div>
+    <div class="cd-item"><span class="cd-num" id="cd-s">—</span><span class="cd-label">Segundos</span></div>
+  </div>
+</section>
+
+<!-- ═══ ROUTE ═══ -->
+<div class="section">
+  <div class="s-label">La Ruta</div>
+  <div class="s-title">Nuestro recorrido</div>
+  <div class="route-track">
+    <div class="r-stop"><div class="r-dot">✈️</div><div class="r-name">CDMX</div><div class="r-dates">Dic 26</div></div>
+    <div class="r-arrow">→</div>
+    <div class="r-stop"><div class="r-dot">🌊</div><div class="r-name">San Diego</div><div class="r-dates">Dic 26–27</div></div>
+    <div class="r-arrow">→</div>
+    <div class="r-stop"><div class="r-dot">🎰</div><div class="r-name">Las Vegas</div><div class="r-dates">Dic 27–29</div></div>
+    <div class="r-arrow">→</div>
+    <div class="r-stop"><div class="r-dot">🏜️</div><div class="r-name">Grand Canyon</div><div class="r-dates">Dic 28 (day trip)</div></div>
+    <div class="r-arrow">→</div>
+    <div class="r-stop"><div class="r-dot">🌴</div><div class="r-name">Los Ángeles</div><div class="r-dates">Dic 29–30</div></div>
+    <div class="r-arrow">→</div>
+    <div class="r-stop"><div class="r-dot">⛷️</div><div class="r-name">Big Bear</div><div class="r-dates">Dic 31–Ene 2</div></div>
+    <div class="r-arrow">→</div>
+    <div class="r-stop"><div class="r-dot">🌴</div><div class="r-name">Los Ángeles</div><div class="r-dates">Ene 2–6</div></div>
+    <div class="r-arrow">→</div>
+    <div class="r-stop"><div class="r-dot">✈️</div><div class="r-name">CDMX</div><div class="r-dates">Ene 6</div></div>
+  </div>
+</div>
+
+<!-- ═══ ITINERARY ═══ -->
+<div class="section" style="padding-top:0">
+  <div class="s-label">El Plan</div>
+  <div class="s-title">Itinerario día a día</div>
+
+  <!-- DÍA 1 — Sáb 26 Dic — San Diego -->
+  <div class="day-card">
+    <div class="day-top">
+      <div class="day-meta">
+        <div>
+          <div class="day-num">Día 1</div>
+          <div class="day-title">Llegada a San Diego</div>
+          <div class="day-date">Sábado, 26 de Diciembre 2026</div>
+          <div class="tags">
+            <span class="tag t-drive">✈️ Vuelo + CBX</span>
+            <span class="tag t-city">San Diego</span>
+          </div>
+        </div>
+      </div>
+      <!-- San Diego -->
+      <div class="day-img">
+        <img src="https://sandiegomagazine.com/wp-content/uploads/2023/08/cd1c0f0cdaab320bd709e74fad57847a.jpg" alt="San Diego" loading="lazy">
+      </div>
+    </div>
+    <div class="day-body">
+      <ul class="acts">
+        <li class="act">
+          <span class="act-time">Mañana</span>
+          <div class="act-body">
+            <div class="act-name">✈️ Vuelo CDMX → Tijuana (CBX)</div>
+            <div class="act-desc">Cruzar por <a href="https://www.crossborderxpress.com" target="_blank">Cross Border Xpress</a> directo al aeropuerto de Tijuana. Pasaporte + visa listos.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">2:00 PM</span>
+          <div class="act-body">
+            <div class="act-name"><a href="https://www.midway.org" target="_blank">🚢 USS Midway Museum</a></div>
+            <div class="act-desc">Portaaviones histórico en el puerto. El favorito de papá. Comprar tickets online con anticipación. ~3 horas.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">6:00 PM</span>
+          <div class="act-body">
+            <div class="act-name"><a href="https://maps.app.goo.gl/gaslamp-quarter-san-diego" target="_blank">🍺 Gaslamp Quarter</a></div>
+            <div class="act-desc">Cena y primera noche. Zona histórica con bares, restaurantes y ambiente animado a 5 min del USS Midway.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DÍA 2 — Dom 27 Dic — San Diego → Las Vegas -->
+  <div class="day-card">
+    <div class="day-top">
+      <div class="day-meta">
+        <div>
+          <div class="day-num">Día 2</div>
+          <div class="day-title">San Diego → Las Vegas</div>
+          <div class="day-date">Domingo, 27 de Diciembre 2026</div>
+          <div class="tags">
+            <span class="tag t-city">San Diego</span>
+            <span class="tag t-drive">🚗 Drive 5h</span>
+            <span class="tag t-city">Las Vegas</span>
+          </div>
+        </div>
+      </div>
+      <!-- La Jolla Cove — lobos marinos -->
+      <div class="day-img">
+        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/15/ca/ae/99/sea-lions-doing-their.jpg?w=900&h=500&s=1" alt="La Jolla Cove lobos marinos" loading="lazy">
+      </div>
+    </div>
+    <div class="day-body">
+      <ul class="acts">
+        <li class="act">
+          <span class="act-time">7:00 AM</span>
+          <div class="act-body">
+            <div class="act-name"><a href="https://maps.app.goo.gl/la-jolla-cove" target="_blank">🦭 La Jolla Cove</a></div>
+            <div class="act-desc">Lobos marinos en las rocas, agua turquesa, acantilados. Llegar temprano para evitar multitudes y tener el mejor ángulo para fotos.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">9:00 AM</span>
+          <div class="act-body">
+            <div class="act-name"><a href="https://maps.app.goo.gl/sunset-cliffs-san-diego" target="_blank">🌅 Sunset Cliffs Natural Park</a></div>
+            <div class="act-desc">Acantilados dramáticos al sur de Ocean Beach. Diferente a La Jolla — más salvaje y fotogénico. ~30 min de La Jolla.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">11:00 AM</span>
+          <div class="act-body">
+            <div class="act-name">🚗 Salida hacia Las Vegas</div>
+            <div class="act-desc">~5 horas por I-15 N. Parada recomendada en Baker, CA (el termómetro más grande del mundo 🌡️).</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">5:00 PM</span>
+          <div class="act-body">
+            <div class="act-name"><a href="https://maps.app.goo.gl/las-vegas-strip" target="_blank">🎰 Llegada al Strip — Las Vegas</a></div>
+            <div class="act-desc">Check-in hotel. Primera noche explorando casinos, el Strip y las fuentes del Bellagio (show cada 30 min).</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DÍA 3 — Lun 28 Dic — Grand Canyon -->
+  <div class="day-card">
+    <div class="day-top">
+      <div class="day-meta">
+        <div>
+          <div class="day-num">Día 3</div>
+          <div class="day-title">Grand Canyon</div>
+          <div class="day-date">Lunes, 28 de Diciembre 2026</div>
+          <div class="tags">
+            <span class="tag t-star">⭐ Deseo de mamá</span>
+            <span class="tag t-drive">Day Trip desde Vegas</span>
+          </div>
+        </div>
+      </div>
+      <!-- Grand Canyon South Rim — vista aérea real del cañón -->
+      <div class="day-img">
+        <img src="https://images.unsplash.com/photo-1615551043360-33de8b5f410c?w=700&q=85&auto=format&fit=crop" alt="Grand Canyon South Rim colores rojos naranja" loading="lazy">
+      </div>
+    </div>
+    <div class="day-body">
+      <ul class="acts">
+        <li class="act">
+          <span class="act-time">5:30 AM</span>
+          <div class="act-body">
+            <div class="act-name">🚗 Salida desde Las Vegas</div>
+            <div class="act-desc">~4.5 horas al South Rim. Salir antes del amanecer para llegar con luz de mañana. Llevar café y snacks.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">10:00 AM</span>
+          <div class="act-body">
+            <div class="act-name"><a href="https://www.nps.gov/grca/index.htm" target="_blank">🏜️ Grand Canyon South Rim</a></div>
+            <div class="act-desc">Mather Point (el más impresionante), Yavapai Point, Bright Angel Trail (inicio). Los miradores son accesibles para mamá. Entrada: $35 USD por vehículo.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">1:00 PM</span>
+          <div class="act-body">
+            <div class="act-name">🍽️ Comida dentro del parque</div>
+            <div class="act-desc"><a href="https://www.grandcanyonlodges.com/dining/el-tovar-dining-room/" target="_blank">El Tovar Dining Room</a> o Bright Angel Restaurant — ambos dentro del parque, con vistas al cañón.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">3:00 PM</span>
+          <div class="act-body">
+            <div class="act-name">🚗 Regreso a Las Vegas</div>
+            <div class="act-desc">~4.5 horas. Llegada ~7:30 PM. Cena y descanso — mañana siguiente es el último día en Vegas.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DÍA 4 — Mar 29 Dic — Las Vegas → LA -->
+  <div class="day-card">
+    <div class="day-top">
+      <div class="day-meta">
+        <div>
+          <div class="day-num">Día 4</div>
+          <div class="day-title">Las Vegas → Los Ángeles</div>
+          <div class="day-date">Martes, 29 de Diciembre 2026</div>
+          <div class="tags">
+            <span class="tag t-city">Las Vegas</span>
+            <span class="tag t-drive">🚗 Drive 4h</span>
+            <span class="tag t-city">Los Ángeles</span>
+          </div>
+        </div>
+      </div>
+      <!-- Las Vegas Strip de noche — luces de neón, Bellagio -->
+      <div class="day-img">
+        <img src="https://images.unsplash.com/photo-1581351721010-8cf859cb14a4?w=700&q=85&auto=format&fit=crop" alt="Las Vegas Strip noche Bellagio neon" loading="lazy">
+      </div>
+    </div>
+    <div class="day-body">
+      <ul class="acts">
+        <li class="act">
+          <span class="act-time">9:00 AM</span>
+          <div class="act-body">
+            <div class="act-name"><a href="https://maps.app.goo.gl/bellagio-conservatory" target="_blank">🌸 Bellagio Conservatory & Botanical Garden</a></div>
+            <div class="act-desc">Entrada gratuita. Decoración navideña espectacular en diciembre. Perfecto para fotos.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">10:30 AM</span>
+          <div class="act-body">
+            <div class="act-name"><a href="https://www.vegasexperience.com/fremont-street-experience" target="_blank">💡 Fremont Street Experience</a></div>
+            <div class="act-desc">El Vegas original. Techo LED de 460 metros, ambiente diferente al Strip. Vale la pena aunque sea de día.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">12:00 PM</span>
+          <div class="act-body">
+            <div class="act-name">🚗 Salida hacia Los Ángeles</div>
+            <div class="act-desc">~4 horas por I-15 S. Llegar a casa del amigo en LA ~4:30 PM.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">5:00 PM</span>
+          <div class="act-body">
+            <div class="act-name">🌴 Instalarse en Los Ángeles</div>
+            <div class="act-desc">Descanso. Cena tranquila en el barrio. Mañana empieza el tour por LA.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DÍA 5 — Mié 30 Dic — LA -->
+  <div class="day-card">
+    <div class="day-top">
+      <div class="day-meta">
+        <div>
+          <div class="day-num">Día 5</div>
+          <div class="day-title">Hollywood & Beverly Hills</div>
+          <div class="day-date">Miércoles, 30 de Diciembre 2026</div>
+          <div class="tags">
+            <span class="tag t-city">Los Ángeles</span>
+          </div>
+        </div>
+      </div>
+      <!-- Hollywood & Beverly Hills -->
+      <div class="day-img">
+        <img src="https://e8cuz2bphm9.exactdn.com/blog/wp-content/uploads/2021/05/BlogMG08891.jpg?strip=all&fit=1080%2C675&quality=75" alt="Hollywood Beverly Hills" loading="lazy">
+      </div>
+    </div>
+    <div class="day-body">
+      <ul class="acts">
+        <li class="act">
+          <span class="act-time">8:30 AM</span>
+          <div class="act-body">
+            <div class="act-name"><a href="https://griffithobservatory.org" target="_blank">🔭 Griffith Observatory</a></div>
+            <div class="act-desc">Vistas panorámicas de toda LA y el letrero de Hollywood. Llegar temprano para estacionamiento. Entrada al edificio es gratis.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">11:00 AM</span>
+          <div class="act-body">
+            <div class="act-name"><a href="https://maps.app.goo.gl/hollywood-walk-of-fame" target="_blank">⭐ Hollywood Walk of Fame</a></div>
+            <div class="act-desc">Paseo de las estrellas, TCL Chinese Theatre (huellas de celebridades), Dolby Theatre. ~2 horas caminando.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">2:00 PM</span>
+          <div class="act-body">
+            <div class="act-name"><a href="https://maps.app.goo.gl/rodeo-drive-beverly-hills" target="_blank">💎 Beverly Hills & Rodeo Drive</a></div>
+            <div class="act-desc">Pasear, ver las mansiones, tomar fotos. No hay que gastar nada — el ambiente ya vale la pena.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">Noche</span>
+          <div class="act-body">
+            <div class="act-name">🏀 Partido Lakers <span class="opt-badge">Opcional</span></div>
+            <div class="act-desc">Verificar agenda en <a href="https://www.nba.com/lakers/schedule" target="_blank">nba.com/lakers</a>. Crypto.com Arena, Downtown LA. Tickets desde ~$80 USD.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DÍA 6 — Jue 31 Dic — LA → Big Bear + NYE -->
+  <div class="day-card">
+    <div class="day-top">
+      <div class="day-meta">
+        <div>
+          <div class="day-num">Día 6</div>
+          <div class="day-title">LA → Big Bear · Año Nuevo</div>
+          <div class="day-date">Jueves, 31 de Diciembre 2026</div>
+          <div class="tags">
+            <span class="tag t-drive">🚗 Drive 2.5h</span>
+            <span class="tag t-star">🎆 Año Nuevo</span>
+          </div>
+        </div>
+      </div>
+      <!-- Big Bear pueblo nevado en invierno -->
+      <div class="day-img">
+        <img src="https://images.unsplash.com/photo-1548777123-e216912df7d8?w=700&q=85&auto=format&fit=crop" alt="Big Bear Village nevado cabañas pinos" loading="lazy">
+      </div>
+    </div>
+    <div class="day-body">
+      <ul class="acts">
+        <li class="act">
+          <span class="act-time">9:00 AM</span>
+          <div class="act-body">
+            <div class="act-name">🚗 Salida de LA hacia Big Bear</div>
+            <div class="act-desc">~2.5 horas por CA-18. Paisaje de montaña espectacular. Llevar cadenas para nieve por si acaso.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">12:00 PM</span>
+          <div class="act-body">
+            <div class="act-name"><a href="https://www.bigbearmountainresort.com/rentals" target="_blank">🎿 Rentar equipo de esquí</a></div>
+            <div class="act-desc">Rentar en el resort o en el pueblo antes de llegar. Hacerlo hoy para no perder tiempo mañana. Incluye: esquís, botas, bastones, casco.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">2:00 PM</span>
+          <div class="act-body">
+            <div class="act-name">🏔️ Explorar Big Bear Village</div>
+            <div class="act-desc">Pueblo nevado, tiendas locales, lago congelado. Ambiente navideño único. Fotos increíbles.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">10:00 PM</span>
+          <div class="act-body">
+            <div class="act-name">🎆 Celebración de Año Nuevo</div>
+            <div class="act-desc">Brindis en la cabaña, fuegos artificiales sobre la montaña. Recibir el 2027 rodeados de nieve y pinos.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- NYE SPECIAL BOX -->
+  <div class="nye-card">
+    <span class="nye-icon">🎆</span>
+    <div class="nye-title">Año Nuevo en Big Bear</div>
+    <div class="nye-sub">31 Dic 2026 — 2 Ene 2027 · Big Bear Lake, California · 2,067 m de altitud</div>
+    <div class="nye-grid">
+      <div class="nye-item">
+        <div class="nye-item-icon">🌲</div>
+        <div class="nye-item-name">Llegada Dic 31</div>
+        <div class="nye-item-desc">Check-in cabaña, nieve, pueblo navideño, rentar equipo de ski</div>
+      </div>
+      <div class="nye-item">
+        <div class="nye-item-icon">🥂</div>
+        <div class="nye-item-name">Noche de Año Nuevo</div>
+        <div class="nye-item-desc">Brindis a medianoche, fuegos artificiales sobre la montaña nevada</div>
+      </div>
+      <div class="nye-item">
+        <div class="nye-item-icon">⛷️</div>
+        <div class="nye-item-name">Esquí Ene 1 (día completo)</div>
+        <div class="nye-item-desc"><a href="https://www.bigbearmountainresort.com" target="_blank">Big Bear Mountain Resort</a> · Clases para principiantes incluidas</div>
+      </div>
+      <div class="nye-item">
+        <div class="nye-item-icon">🏔️</div>
+        <div class="nye-item-name">Esquí Ene 2 (medio día)</div>
+        <div class="nye-item-desc">Mañana en las pistas, tarde de regreso a Los Ángeles</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DÍA 7 — Vie 1 Ene — Esquí día completo -->
+  <div class="day-card">
+    <div class="day-top">
+      <div class="day-meta">
+        <div>
+          <div class="day-num">Día 7</div>
+          <div class="day-title">Día completo de Esquí</div>
+          <div class="day-date">Viernes, 1 de Enero 2027 · ¡Feliz Año Nuevo!</div>
+          <div class="tags">
+            <span class="tag t-ski">⛷️ Esquí</span>
+            <span class="tag t-star">🎉 Año Nuevo</span>
+          </div>
+        </div>
+      </div>
+      <!-- Pistas de esquí con nieve — Big Bear Mountain Resort -->
+      <div class="day-img">
+        <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=700&q=85&auto=format&fit=crop" alt="Esquí Big Bear" loading="lazy">
+      </div>
+    </div>
+    <div class="day-body">
+      <ul class="acts">
+        <li class="act">
+          <span class="act-time">9:00 AM</span>
+          <div class="act-body">
+            <div class="act-name"><a href="https://www.bigbearmountainresort.com/lessons" target="_blank">⛷️ Clases de esquí para principiantes</a></div>
+            <div class="act-desc">Clase grupal de 2 horas. Aprender lo básico: frenado, giros, control de velocidad. Instructores en inglés y español.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">11:00 AM</span>
+          <div class="act-body">
+            <div class="act-name">🎿 Práctica libre en las pistas</div>
+            <div class="act-desc">Pistas verdes (principiantes) en Snow Summit. Tomar el ski lift y disfrutar las vistas desde arriba.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">1:00 PM</span>
+          <div class="act-body">
+            <div class="act-name">🍔 Comida en el resort</div>
+            <div class="act-desc">Restaurante en la cima de la montaña. Vistas panorámicas mientras comes.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">2:30 PM</span>
+          <div class="act-body">
+            <div class="act-name">🎿 Tarde en las pistas</div>
+            <div class="act-desc">Seguir practicando o explorar el lago y el pueblo. Cena en cabaña.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DÍA 8 — Sáb 2 Ene — Big Bear → LA -->
+  <div class="day-card">
+    <div class="day-top">
+      <div class="day-meta">
+        <div>
+          <div class="day-num">Día 8</div>
+          <div class="day-title">Big Bear → Los Ángeles</div>
+          <div class="day-date">Sábado, 2 de Enero 2027</div>
+          <div class="tags">
+            <span class="tag t-ski">⛷️ Medio día</span>
+            <span class="tag t-drive">🚗 Drive 2.5h</span>
+          </div>
+        </div>
+      </div>
+      <!-- Big Bear Lake con montañas nevadas — foto real del lago -->
+      <div class="day-img">
+        <img src="https://images.unsplash.com/photo-1616769098556-b4ebd10c88e5?w=700&q=85&auto=format&fit=crop" alt="Big Bear Lake nieve montañas" loading="lazy">
+      </div>
+    </div>
+    <div class="day-body">
+      <ul class="acts">
+        <li class="act">
+          <span class="act-time">8:30 AM</span>
+          <div class="act-body">
+            <div class="act-name">⛷️ Última sesión de esquí</div>
+            <div class="act-desc">Medio día en las pistas. Aprovechar la mañana — ya son más seguros en los esquís que ayer.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">12:00 PM</span>
+          <div class="act-body">
+            <div class="act-name">📦 Devolver equipo + hacer maletas</div>
+            <div class="act-desc">Devolver renta de equipo. Última foto en el lago con las montañas nevadas de fondo.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">1:30 PM</span>
+          <div class="act-body">
+            <div class="act-name">🚗 Regreso a Los Ángeles</div>
+            <div class="act-desc">~2.5 horas. Llegar ~4 PM. Descanso y cena tranquila — quedan 4 días en LA.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DÍA 9 — Dom 3 Ene — Venice Beach -->
+  <div class="day-card">
+    <div class="day-top">
+      <div class="day-meta">
+        <div>
+          <div class="day-num">Día 9</div>
+          <div class="day-title">Venice Beach & Canales</div>
+          <div class="day-date">Domingo, 3 de Enero 2027</div>
+          <div class="tags">
+            <span class="tag t-city">Los Ángeles</span>
+          </div>
+        </div>
+      </div>
+      <!-- Venice Beach -->
+      <div class="day-img">
+        <img src="data:image/jpeg;base64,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" alt="Venice Beach" loading="lazy">
+      </div>
+    </div>
+    <div class="day-body">
+      <ul class="acts">
+        <li class="act">
+          <span class="act-time">9:00 AM</span>
+          <div class="act-body">
+            <div class="act-name"><a href="https://maps.app.goo.gl/venice-beach-boardwalk" target="_blank">🏖️ Venice Beach Boardwalk</a></div>
+            <div class="act-desc">Paseo marítimo icónico: artistas callejeros, Muscle Beach, patinadores. Ambiente único en el mundo.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">11:00 AM</span>
+          <div class="act-body">
+            <div class="act-name"><a href="https://maps.app.goo.gl/venice-canals" target="_blank">🛶 Canales de Venice</a></div>
+            <div class="act-desc">Barrio residencial con canales estilo Venecia. Muy fotogénico y tranquilo. A 5 min del boardwalk.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">1:30 PM</span>
+          <div class="act-body">
+            <div class="act-name"><a href="https://maps.app.goo.gl/abbot-kinney-blvd" target="_blank">☕ Abbot Kinney Blvd</a></div>
+            <div class="act-desc">"La calle más cool de LA" según GQ. Cafés de especialidad, tiendas independientes, murales y galerías.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">Noche</span>
+          <div class="act-body">
+            <div class="act-name">🏀 Partido Lakers <span class="opt-badge">Opcional</span></div>
+            <div class="act-desc">Si hay partido. Verificar en <a href="https://www.nba.com/lakers/schedule" target="_blank">nba.com/lakers</a>. Crypto.com Arena, Downtown LA.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DÍA 10 — Lun 4 Ene — Santa Monica -->
+  <div class="day-card">
+    <div class="day-top">
+      <div class="day-meta">
+        <div>
+          <div class="day-num">Día 10</div>
+          <div class="day-title">Santa Monica</div>
+          <div class="day-date">Lunes, 4 de Enero 2027</div>
+          <div class="tags">
+            <span class="tag t-city">Los Ángeles</span>
+          </div>
+        </div>
+      </div>
+      <!-- Santa Monica Pier -->
+      <div class="day-img">
+        <img src="https://images.squarespace-cdn.com/content/v1/5e0e65adcd39ed279a0402fd/1627422658456-7QKPXTNQ34W2OMBTESCJ/1.jpg?format=2500w" alt="Santa Monica Pier" loading="lazy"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
+    </div>
+    <div class="day-body">
+      <ul class="acts">
+        <li class="act">
+          <span class="act-time">9:00 AM</span>
+          <div class="act-body">
+            <div class="act-name"><a href="https://www.santamonicapier.org" target="_blank">🎡 Santa Monica Pier</a></div>
+            <div class="act-desc">Pacific Park (rueda de la fortuna sobre el océano), juegos, pesca. El ícono de Santa Monica. Entrada al pier es gratis.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">11:00 AM</span>
+          <div class="act-body">
+            <div class="act-name"><a href="https://maps.app.goo.gl/third-street-promenade" target="_blank">🛍️ Third Street Promenade</a></div>
+            <div class="act-desc">Zona peatonal con tiendas, restaurantes y artistas callejeros. A 5 min del pier caminando.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">2:00 PM</span>
+          <div class="act-body">
+            <div class="act-name">🌊 Playa de Santa Monica</div>
+            <div class="act-desc">Caminar por la playa, tomar fotos. En enero hace frío pero el paisaje es espectacular.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">5:00 PM</span>
+          <div class="act-body">
+            <div class="act-name">🌅 Atardecer en el Pier</div>
+            <div class="act-desc">El atardecer en Santa Monica es de los más bonitos de LA. La rueda de la fortuna iluminada al fondo. No perdérselo.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DÍA 11 — Mar 5 Ene — Wildcard -->
+  <div class="day-card">
+    <div class="day-top">
+      <div class="day-meta">
+        <div>
+          <div class="day-num">Día 11 · Comodín</div>
+          <div class="day-title">Día Libre — Elijan</div>
+          <div class="day-date">Martes, 5 de Enero 2027</div>
+          <div class="tags">
+            <span class="tag t-wild">🃏 Wildcard</span>
+            <span class="tag t-city">Los Ángeles</span>
+          </div>
+        </div>
+      </div>
+      <!-- Universal Studios Hollywood — globo icónico, entrada del parque -->
+      <div class="day-img">
+        <img src="https://images.unsplash.com/photo-1597466765924-c4a7e3e5e5e5?w=700&q=85&auto=format&fit=crop" alt="Universal Studios Hollywood Disneyland" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1563911302283-d2bc129e7570?w=700&q=85&auto=format&fit=crop'">
+      </div>
+    </div>
+    <div class="day-body">
+      <div style="padding:16px 0 8px;font-size:12px;color:var(--muted)">El grupo decide según el ánimo del día:</div>
+      <ul class="acts">
+        <li class="act">
+          <span class="act-time">Opción A</span>
+          <div class="act-body">
+            <div class="act-name"><a href="https://www.universalstudioshollywood.com" target="_blank">🎬 Universal Studios Hollywood</a></div>
+            <div class="act-desc">Día completo. Harry Potter World, juegos de acción, tours de estudios. Tickets desde ~$109 USD. Reservar online.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">Opción B</span>
+          <div class="act-body">
+            <div class="act-name"><a href="https://disneyland.disney.go.com" target="_blank">🏰 Disneyland</a></div>
+            <div class="act-desc">En Anaheim, ~45 min de LA. Día completo. Tickets desde ~$104 USD. Reservar con anticipación.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">Opción C</span>
+          <div class="act-body">
+            <div class="act-name"><a href="https://www.premiumoutlets.com/outlet/camarillo" target="_blank">🛍️ Outlets + Compras</a></div>
+            <div class="act-desc">Camarillo Premium Outlets (~1h de LA) o Citadel Outlets (20 min). Perfecto para souvenirs y marcas a precio de outlet.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">Opción D</span>
+          <div class="act-body">
+            <div class="act-name"><a href="https://www.olacathedral.org" target="_blank">⛪ Misa + Día tranquilo</a></div>
+            <div class="act-desc">Catedral de Nuestra Señora de Los Ángeles — misa en español: <strong style="color:#ddd">12:30 PM</strong> (recomendada para la familia). Tarde libre en LACMA o The Grove.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DÍA 12 — Mié 6 Ene — Último día + vuelo -->
+  <div class="day-card">
+    <div class="day-top">
+      <div class="day-meta">
+        <div>
+          <div class="day-num">Día 12 · Último día</div>
+          <div class="day-title">Despedida de LA</div>
+          <div class="day-date">Miércoles, 6 de Enero 2027</div>
+          <div class="tags">
+            <span class="tag t-drive">✈️ Vuelo de regreso</span>
+            <span class="tag t-city">Los Ángeles</span>
+          </div>
+        </div>
+      </div>
+      <!-- Avión despegando al atardecer — LAX despedida -->
+      <div class="day-img">
+        <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=700&q=85&auto=format&fit=crop" alt="Avión despegando atardecer LAX" loading="lazy">
+      </div>
+    </div>
+    <div class="day-body">
+      <ul class="acts">
+        <li class="act">
+          <span class="act-time">8:00 AM</span>
+          <div class="act-body">
+            <div class="act-name">☕ Desayuno de despedida</div>
+            <div class="act-desc">Último desayuno juntos. Hacer maletas. Guardar los mejores recuerdos del viaje.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">10:00 AM</span>
+          <div class="act-body">
+            <div class="act-name"><a href="https://www.lacma.org" target="_blank">🎨 LACMA o The Grove</a></div>
+            <div class="act-desc">Si el vuelo es después de las 3 PM, hay tiempo para una última actividad. LACMA tiene entrada gratuita los 2° martes del mes.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">1:00 PM</span>
+          <div class="act-body">
+            <div class="act-name">🚗 Salida hacia LAX</div>
+            <div class="act-desc">Llegar al aeropuerto 2.5 horas antes. Tráfico en LA puede ser impredecible — salir con tiempo.</div>
+          </div>
+        </li>
+        <li class="act">
+          <span class="act-time">+3:00 PM</span>
+          <div class="act-body">
+            <div class="act-name">✈️ Vuelo LAX → CDMX</div>
+            <div class="act-desc">Vuelo de regreso cómodo. ~3.5 horas. Llegar a casa con los mejores recuerdos del viaje.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+</div><!-- end itinerary section -->
+
+<!-- ═══ MAP ═══ -->
+<div class="section" style="padding-top:0">
+  <div class="s-label">La Ruta en Mapa</div>
+  <div class="s-title">Dónde estaremos</div>
+  <div class="map-wrap">
+    <div class="map-head">
+      <div class="map-head-title">📍 Ruta completa del viaje</div>
+      <div class="map-legend">
+        <div class="leg-item"><div class="leg-dot" style="background:#60a5fa"></div>San Diego</div>
+        <div class="leg-item"><div class="leg-dot" style="background:#f87171"></div>Las Vegas</div>
+        <div class="leg-item"><div class="leg-dot" style="background:#4ade80"></div>Grand Canyon</div>
+        <div class="leg-item"><div class="leg-dot" style="background:#a78bfa"></div>Los Ángeles</div>
+        <div class="leg-item"><div class="leg-dot" style="background:#c8a96e"></div>Big Bear</div>
+      </div>
+    </div>
+    <iframe
+      class="map-iframe"
+      loading="lazy"
+      allowfullscreen
+      referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps/embed?pb=!1m40!1m12!1m3!1d6699999!2d-115.5!3d35.2!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m25!3e0!4m5!1s0x80d9530fad921e4b%3A0xd3a21fdfd15df79!2sSan%20Diego%2C%20CA!3m2!1d32.7157!2d-117.1611!4m5!1s0x80beb782a4f57dd1%3A0x3accd5e6d5b379a3!2sLas%20Vegas%2C%20NV!3m2!1d36.1699!2d-115.1398!4m5!1s0x873312ae05f7f5c3%3A0x1b5e7e5a5b5b5b5b!2sGrand%20Canyon%20Village%2C%20AZ!3m2!1d36.0544!2d-112.1401!4m5!1s0x80c2c75ddc27da13%3A0xe22fefa0b5a124e!2sLos%20Angeles%2C%20CA!3m2!1d34.0522!2d-118.2437!5e0!3m2!1ses!2smx!4v1700000000000!5m2!1ses!2smx">
+    </iframe>
+    <div class="map-stops">
+      <div class="map-stop"><div class="map-stop-icon">🌊</div><div class="map-stop-name">San Diego</div><div class="map-stop-dates">Dic 26–27</div></div>
+      <div class="map-stop"><div class="map-stop-icon">🎰</div><div class="map-stop-name">Las Vegas</div><div class="map-stop-dates">Dic 27–29</div></div>
+      <div class="map-stop"><div class="map-stop-icon">🏜️</div><div class="map-stop-name">Grand Canyon</div><div class="map-stop-dates">Dic 28 (day trip)</div></div>
+      <div class="map-stop"><div class="map-stop-icon">🌴</div><div class="map-stop-name">Los Ángeles</div><div class="map-stop-dates">Dic 29–30 + Ene 2–6</div></div>
+      <div class="map-stop"><div class="map-stop-icon">⛷️</div><div class="map-stop-name">Big Bear</div><div class="map-stop-dates">Dic 31 – Ene 2</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PACKING ═══ -->
+<div class="section" style="padding-top:0">
+  <div class="s-label">Equipaje</div>
+  <div class="s-title">¿Qué llevar?</div>
+  <div class="pack-grid">
+    <div class="pack-card">
+      <div class="pack-title">🧥 Ropa</div>
+      <div class="pack-item"><input type="checkbox" id="p1"><label for="p1">Chamarra gruesa (para Big Bear)</label></div>
+      <div class="pack-item"><input type="checkbox" id="p2"><label for="p2">Capas térmicas (base layer)</label></div>
+      <div class="pack-item"><input type="checkbox" id="p3"><label for="p3">Suéter o fleece</label></div>
+      <div class="pack-item"><input type="checkbox" id="p4"><label for="p4">Ropa casual para LA (varios días)</label></div>
+      <div class="pack-item"><input type="checkbox" id="p5"><label for="p5">Outfit especial para Año Nuevo</label></div>
+      <div class="pack-item"><input type="checkbox" id="p6"><label for="p6">Guantes, gorro y bufanda</label></div>
+    </div>
+    <div class="pack-card">
+      <div class="pack-title">👟 Calzado</div>
+      <div class="pack-item"><input type="checkbox" id="s1"><label for="s1">Tenis cómodos para caminar</label></div>
+      <div class="pack-item"><input type="checkbox" id="s2"><label for="s2">Botas impermeables (nieve)</label></div>
+      <div class="pack-item"><input type="checkbox" id="s3"><label for="s3">Sandalias o chanclas (playa)</label></div>
+      <div class="pack-item"><input type="checkbox" id="s4"><label for="s4">Calcetines térmicos (para ski)</label></div>
+    </div>
+    <div class="pack-card">
+      <div class="pack-title">📋 Documentos</div>
+      <div class="pack-item"><input type="checkbox" id="d1"><label for="d1">Pasaporte vigente (todos)</label></div>
+      <div class="pack-item"><input type="checkbox" id="d2"><label for="d2">Visa americana vigente</label></div>
+      <div class="pack-item"><input type="checkbox" id="d3"><label for="d3">Seguro de viaje</label></div>
+      <div class="pack-item"><input type="checkbox" id="d4"><label for="d4">Reservas de hotel impresas</label></div>
+      <div class="pack-item"><input type="checkbox" id="d5"><label for="d5">Licencia de conducir</label></div>
+      <div class="pack-item"><input type="checkbox" id="d6"><label for="d6">Tarjeta sin comisión internacional</label></div>
+    </div>
+    <div class="pack-card">
+      <div class="pack-title">💊 Salud & Extras</div>
+      <div class="pack-item"><input type="checkbox" id="h1"><label for="h1">Medicamentos personales</label></div>
+      <div class="pack-item"><input type="checkbox" id="h2"><label for="h2">Protector solar SPF 50+</label></div>
+      <div class="pack-item"><input type="checkbox" id="h3"><label for="h3">Crema hidratante (el frío reseca)</label></div>
+      <div class="pack-item"><input type="checkbox" id="h4"><label for="h4">Cargador + adaptador</label></div>
+      <div class="pack-item"><input type="checkbox" id="h5"><label for="h5">Power bank</label></div>
+      <div class="pack-item"><input type="checkbox" id="h6"><label for="h6">Audífonos</label></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TIPS ═══ -->
+<div class="section" style="padding-top:0">
+  <div class="s-label">Consejos</div>
+  <div class="s-title">Tips importantes</div>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">💵</div>
+      <div class="tip-title">Presupuesto</div>
+      <div class="tip-text">Llevar efectivo para propinas (15–20% en restaurantes). Tarjeta sin comisión internacional para el resto. Las Vegas cobra resort fee diario (~$30–50 USD extra).</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🚗</div>
+      <div class="tip-title">Transporte</div>
+      <div class="tip-text">En LA el carro es indispensable. Usar Waze para evitar tráfico. Estacionamiento en Santa Monica y Hollywood puede ser caro — buscar garajes con anticipación.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🌡️</div>
+      <div class="tip-title">Clima</div>
+      <div class="tip-text">LA: 10–18°C. Las Vegas: 5–15°C (noches muy frías). Grand Canyon: 0–8°C. Big Bear: -5 a 5°C con nieve. Capas son la clave.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📱</div>
+      <div class="tip-title">Apps útiles</div>
+      <div class="tip-text">Google Maps, Waze (tráfico), Yelp (restaurantes), Uber/Lyft (noches en Vegas), OpenTable (reservas de restaurantes).</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🎿</div>
+      <div class="tip-title">Esquí en Big Bear</div>
+      <div class="tip-text">Rentar equipo en el resort es más fácil. Tomar clase de 2 horas el primer día. Llegar temprano para evitar filas en los ski lifts. Casco obligatorio recomendado.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🏨</div>
+      <div class="tip-title">Hoteles Las Vegas</div>
+      <div class="tip-text">The LINQ, Flamingo o Horseshoe: céntricos, económicos y en el Strip. Reservar con anticipación — diciembre es temporada alta y los precios suben mucho.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-icon">🌴</div>
+  <div class="footer-title">Viaje California & Nevada 2026</div>
+  <div class="footer-sub">Hecho con <span>♥</span> para los 5 · 26 Dic 2026 – 6 Ene 2027</div>
+</footer>
+
+<script>
+  function updateCountdown() {
+    const target = new Date('2026-12-26T00:00:00');
+    const now = new Date();
+    const diff = target - now;
+    if (diff <= 0) {
+      ['cd-d','cd-h','cd-m','cd-s'].forEach(id => document.getElementById(id).textContent = '0');
+      return;
+    }
+    const d = Math.floor(diff / (1000*60*60*24));
+    const h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    const m = Math.floor((diff % (1000*60*60)) / (1000*60));
+    const s = Math.floor((diff % (1000*60)) / 1000);
+    document.getElementById('cd-d').textContent = d;
+    document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
